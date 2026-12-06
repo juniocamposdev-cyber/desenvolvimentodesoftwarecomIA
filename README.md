@@ -2,6 +2,8 @@
 
 Infográfico vertical interativo (scrollytelling) que ensina estudantes iniciantes a desenvolver software usando IA de forma estruturada, dividindo o trabalho em 6 fases inspiradas na Engenharia de Software.
 
+**🔗 Acesse online:** [juniocamposdev-cyber.github.io/desenvolvimentodesoftwarecomIA/apresentacao_6_fases.html](https://juniocamposdev-cyber.github.io/desenvolvimentodesoftwarecomIA/apresentacao_6_fases.html)
+
 Abre diretamente no navegador. Sem internet, sem servidor, sem instalação.
 
 ---
