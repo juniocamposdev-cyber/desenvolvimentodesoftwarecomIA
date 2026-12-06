@@ -25,7 +25,7 @@ O material cobre 4 seções em sequência:
 1. **Por que o "Prompt Gigante" falha** — comparação visual entre pedir tudo de uma vez à IA versus dividir em fases
 2. **As 6 Fases passo a passo** — cards com objetivo, analogia e os profissionais que fazem isso no mercado
 3. **Como as fases se comunicam** — diagrama de fluxo dos documentos e reuniões entre fases
-4. **Pipeline de 6 chats no claude.ai** — prompts prontos para usar, um chat por fase
+4. **Pipeline de 6 chats no claude.ai** — Passo 0 (criar um Projeto com instruções e arquivos) e prompts prontos para usar, um chat por fase
 
 Ao final há um glossário com os 10 termos técnicos mais usados.
 
@@ -40,7 +40,7 @@ Ao final há um glossário com os 10 termos técnicos mais usados.
 | 3 | Implementação Incremental | Desenvolvedor Frontend, Backend, Fullstack |
 | 4 | Testes & Validação | Engenheiro de QA, Testador |
 | 5 | Segurança & Revisão de Código | Especialista AppSec, Code Reviewer |
-| 6 | Manutenção & Evolução | Engenheiro de Software Sênior |
+| 6 | Manutenção & Evolução | Equipe de Sustentação, Engenheiro DevOps/SRE, Product Owner |
 
 ---
 
@@ -49,9 +49,7 @@ Ao final há um glossário com os 10 termos técnicos mais usados.
 | Arquivo | Descrição |
 |---------|-----------|
 | `apresentacao_6_fases.html` | Apostila principal — abra este no navegador |
-| `apresentacao_5_fases.html` | Versão anterior (5 fases) mantida como histórico |
 | `documentacao_tecnica_apostila_6_fases.pdf` | Documentação técnica: arquitetura, decisões e verificação |
-| `Prompt.txt` | Especificação completa usada para gerar a apostila |
 | `capaClaudecom6.jpg` | Imagem de capa (já embutida no HTML) |
 
 ---

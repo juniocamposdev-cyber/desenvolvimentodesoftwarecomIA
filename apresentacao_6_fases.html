@@ -131,6 +131,11 @@
   .gold b{color:#facc15}
 
   /* Boas práticas */
+  td code{overflow-wrap:anywhere;word-break:break-word}
+  .step0{background:var(--card);border:2px solid var(--orange);border-radius:14px;padding:18px;margin:26px 0 18px}
+  .step0 h3{margin-top:0}
+  .note ol{margin:6px 0;padding-left:22px}
+  .note ol li{margin:4px 0}
   .practices{border:2px solid var(--blue);border-radius:14px;padding:18px;background:var(--blue-soft);margin-top:26px}
   .practices h3{margin-top:0}
   .practices li{margin:6px 0}
@@ -445,7 +450,7 @@
   <h3 class="reveal">Por que 1 chat por fase?</h3>
   <ul class="reveal">
     <li><b>Memória limpa:</b> cada chat começa focado só naquela função, sem "lixo" das fases anteriores.</li>
-    <li><b>Trabalho especializado:</b> cada chat simula um profissional diferente (analista, arquiteto, dev, QA, segurança).</li>
+    <li><b>Trabalho especializado:</b> cada chat simula um profissional diferente (analista, arquiteto, dev, QA, segurança, manutenção).</li>
     <li><b>Efeito pipeline:</b> o resultado de um chat vira a entrada do próximo, como uma linha de montagem.</li>
   </ul>
 
@@ -456,35 +461,102 @@
     Integrar pagamento real envolve dinheiro, dados de cartão e regras legais. Para aprender, use o <span class="term">modo sandbox</span> (ambiente de teste dos serviços de pagamento, onde nenhuma cobrança é real) ou apenas simule a aprovação do pagamento no código.
   </div>
 
+  <div class="step0 reveal">
+    <h3>🗂️ PASSO 0 — Criar o Projeto (antes de qualquer chat)</h3>
+    <p>Antes de abrir o Chat 1, crie um <span class="term">Projeto</span> (um espaço no claude.ai que reúne vários chats, instruções fixas e arquivos) para a loja virtual. Todos os chats das fases vão morar dentro dele.</p>
+    <p class="analogy">Analogia: o Projeto é como a <b>pasta da obra</b>. Nela ficam a planta, as regras e os documentos aprovados. Cada profissional (chat) consulta a pasta, mas <b>quem coordena a obra é você</b>.</p>
+  </div>
+
+  <div class="compare reveal">
+    <div class="col good">
+      <h4>✅ O que o Projeto faz</h4>
+      <ul>
+        <li>✅ Aplica as mesmas <b>instruções</b> a todos os chats dele</li>
+        <li>✅ Guarda <b>arquivos</b> que todos os chats dele podem consultar</li>
+        <li>✅ Mantém os chats da loja organizados em um só lugar</li>
+      </ul>
+    </div>
+    <div class="col bad">
+      <h4>❌ O que o Projeto NÃO faz</h4>
+      <ul>
+        <li>❌ Não leva o que foi dito em um chat para outro: só o que estiver nos arquivos</li>
+        <li>❌ Não decide nem coordena as fases: isso é trabalho seu</li>
+        <li>❌ Não atualiza os arquivos sozinho: você sobe cada entregável</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note reveal">
+    <strong>📋 Como criar (versão clássica de Projetos)</strong>
+    <ol>
+      <li>Acesse <b>claude.ai/projects</b> e clique em <b>+ New Project</b> (novo projeto).</li>
+      <li>Dê um nome e uma descrição, como "Loja virtual — estudo". Eles servem só para você se organizar: o Claude não lê esses campos.</li>
+      <li>Se aparecer a opção <b>Project coordinator</b>, desligue-a. Ela cria a versão nova de Projetos (em beta em alguns planos pagos), em que o próprio Claude divide o trabalho; este roteiro usa a versão clássica.</li>
+      <li>Clique em <b>Set project instructions</b> e cole as instruções do quadro abaixo.</li>
+      <li>Deixe os arquivos vazios por enquanto. Eles entram à medida que as fases entregam, pelo botão <b>+</b> na lateral do Projeto.</li>
+    </ol>
+    O plano gratuito permite até 5 Projetos.
+  </div>
+
+  <div class="chat reveal">
+    <h4>🗂️ Instruções do Projeto (cole em "Set project instructions")</h4>
+    <div class="term-box">
+      <div class="term-head"><div class="dots"><span></span><span></span><span></span></div><button class="copy-btn" type="button">Copiar</button></div>
+<pre>Este Projeto é uma loja virtual simples, feita para estudo, com: cadastro de usuário, catálogo de produtos, carrinho de compras e pagamento simulado.
+
+Sobre mim: sou estudante iniciante em Engenharia de Software. Explique termos técnicos de forma simples.
+
+Regras do Projeto:
+- Responda em português do Brasil.
+- O pagamento é sempre simulado (modo sandbox ou aprovação fictícia). Nunca integre cobrança real.
+- Cada chat deste Projeto cumpre UM papel (analista, arquiteto, desenvolvedor, QA, segurança ou manutenção). Faça apenas o papel pedido no chat.
+- Os arquivos do Projeto (PRD, arquitetura) são a fonte oficial. Se uma informação não estiver neles, pergunte em vez de supor.
+- Entregue documentos em Markdown, prontos para salvar como arquivo .md.
+
+Tecnologias: ainda não definidas (serão escolhidas no Chat 2).</pre>
+    </div>
+    <div class="deliver">📦 <b>Resultado:</b> Projeto criado, com instruções e sem arquivos. Só então abra o Chat 1 <b>dentro dele</b>.</div>
+  </div>
+
+  <div class="note reveal">
+    <strong>📁 O que entra nos arquivos do Projeto, e quando</strong>
+    <table>
+      <tr><th>Momento</th><th>Arquivo que você sobe</th></tr>
+      <tr><td>Passo 0</td><td>Nenhum (só as instruções)</td></tr>
+      <tr><td>Depois do Chat 1</td><td><code>PRD_loja_virtual.md</code></td></tr>
+      <tr><td>Depois do Chat 2</td><td><code>arquitetura_loja_virtual.md</code> (e atualize a linha "Tecnologias" das instruções)</td></tr>
+      <tr><td>Chats 3 e 4</td><td>Nenhum: o código e o relatório de bugs mudam a todo momento, então ficam nos chats</td></tr>
+      <tr><td>Depois do Chat 5</td><td><code>relatorio_seguranca_loja_virtual.md</code></td></tr>
+      <tr><td>Chat 6 (Fase 6)</td><td>Nenhum: o Chat 6 só faz a triagem. Se a mudança alterar os requisitos, a nova versão do PRD entra pelo Chat 1, apagando a antiga</td></tr>
+    </table>
+    Suba só documentos estáveis e revisados. Arquivos demais ou desatualizados ocupam o contexto e podem confundir o Claude.
+  </div>
+
   <div class="chat reveal">
     <h4>💬 CHAT 1 — Analista de Requisitos</h4>
     <div class="term-box">
       <div class="term-head"><div class="dots"><span></span><span></span><span></span></div><button class="copy-btn" type="button">Copiar</button></div>
 <pre>Atue como um Analista de Requisitos experiente. Vou construir uma loja virtual simples com as seguintes funcionalidades: cadastro de usuário, catálogo de produtos, carrinho de compras e pagamento simulado (sem cobrança real). Crie um Documento de Requisitos (PRD) detalhado em português, listando: objetivo do sistema, público-alvo, funcionalidades principais (com descrição de cada uma), regras de negócio e restrições. Organize em seções claras e use linguagem que um desenvolvedor iniciante consiga entender.</pre>
     </div>
-    <div class="deliver">📦 <b>Entregável:</b> Documento PRD em texto (.md ou .txt)</div>
+    <div class="deliver">📦 <b>Entregável:</b> Documento PRD → revise, salve como <code>PRD_loja_virtual.md</code> e suba nos arquivos do Projeto.</div>
   </div>
 
   <div class="chat reveal">
     <h4>💬 CHAT 2 — Arquiteto de Software</h4>
     <div class="term-box">
       <div class="term-head"><div class="dots"><span></span><span></span><span></span></div><button class="copy-btn" type="button">Copiar</button></div>
-<pre>Atue como um Arquiteto de Software. Receba o PRD abaixo e crie um Plano de Arquitetura para a loja virtual. Inclua: stack tecnológica recomendada (com justificativa simples para iniciante), estrutura de pastas do projeto, diagrama de banco de dados (pode ser em texto), lista de APIs necessárias e divisão do trabalho em sprints de 1 semana.
-
-[COLE O PRD DO CHAT 1 AQUI]</pre>
+<pre>Atue como um Arquiteto de Software. Use o PRD que está nos arquivos do Projeto (PRD_loja_virtual.md) e crie um Plano de Arquitetura para a loja virtual. Inclua: stack tecnológica recomendada (com justificativa simples para iniciante), estrutura de pastas do projeto, diagrama de banco de dados (pode ser em texto), lista de APIs necessárias e divisão do trabalho em sprints de 1 semana.</pre>
     </div>
-    <div class="deliver">📦 <b>Entregável:</b> Plano de Arquitetura (.md)</div>
+    <div class="deliver">📦 <b>Entregável:</b> Plano de Arquitetura → revise, salve como <code>arquitetura_loja_virtual.md</code>, suba no Projeto e atualize a linha "Tecnologias" das instruções.</div>
   </div>
 
   <div class="chat reveal">
     <h4>💬 CHAT 3 — Desenvolvedor Sênior</h4>
     <div class="term-box">
       <div class="term-head"><div class="dots"><span></span><span></span><span></span></div><button class="copy-btn" type="button">Copiar</button></div>
-<pre>Atue como um Desenvolvedor Sênior paciente ensinando um júnior. Receba a arquitetura abaixo e construa o código do módulo de CADASTRO DE USUÁRIO da loja virtual. Use [tecnologia definida na arquitetura]. Explique cada bloco de código com comentários didáticos. O pagamento deve ser apenas simulado (modo sandbox ou aprovação fictícia), sem integração com cobrança real. Aguarde minha validação antes de passar para o próximo módulo.
-
-[COLE A ARQUITETURA DO CHAT 2 AQUI]</pre>
+<pre>Atue como um Desenvolvedor Sênior paciente ensinando um júnior. Use a arquitetura que está nos arquivos do Projeto (arquitetura_loja_virtual.md) e construa o código do módulo de CADASTRO DE USUÁRIO da loja virtual. Use [tecnologia definida na arquitetura]. Explique cada bloco de código com comentários didáticos. O pagamento deve ser apenas simulado (modo sandbox ou aprovação fictícia), sem integração com cobrança real. Aguarde minha validação antes de passar para o próximo módulo.</pre>
     </div>
-    <div class="deliver">📦 <b>Entregável:</b> Código comentado, módulo por módulo</div>
+    <div class="deliver">📦 <b>Entregável:</b> Código comentado, módulo por módulo. Ele fica neste chat: não suba versões intermediárias do código ao Projeto.</div>
   </div>
 
   <div class="chat reveal">
@@ -495,7 +567,7 @@
 
 [COLE O CÓDIGO DO CHAT 3 AQUI]</pre>
     </div>
-    <div class="deliver">📦 <b>Entregável:</b> Plano de testes + Relatório de bugs</div>
+    <div class="deliver">📦 <b>Entregável:</b> Plano de testes + Relatório de bugs. O relatório volta para o Chat 3; não precisa ir ao Projeto.</div>
   </div>
 
   <div class="loop-note reveal">
@@ -510,14 +582,34 @@
 
 [COLE O CÓDIGO DO CHAT 3, JÁ CORRIGIDO APÓS OS TESTES DO CHAT 4, AQUI]</pre>
     </div>
-    <div class="deliver">📦 <b>Entregável:</b> Relatório de segurança + código auditado</div>
+    <div class="deliver">📦 <b>Entregável:</b> Relatório de segurança + código auditado → salve o relatório como <code>relatorio_seguranca_loja_virtual.md</code> e suba no Projeto.</div>
+  </div>
+
+  <div class="chat reveal">
+    <h4>💬 CHAT 6 — Engenheiro de Sustentação (Fase 6: Manutenção &amp; Evolução)</h4>
+    <div class="term-box">
+      <div class="term-head"><div class="dots"><span></span><span></span><span></span></div><button class="copy-btn" type="button">Copiar</button></div>
+<pre>Atue como um Engenheiro de Sustentação (manutenção de software). A loja virtual já está no ar. Use os arquivos do Projeto (PRD_loja_virtual.md, arquitetura_loja_virtual.md e relatorio_seguranca_loja_virtual.md) como referência.
+
+Vou descrever abaixo um bug ou um pedido de mudança. NÃO corrija o código. Entregue:
+(1) a classificação: bug, funcionalidade nova ou falha de segurança;
+(2) as partes do sistema afetadas, segundo a arquitetura;
+(3) para qual chat do pipeline devo voltar (Chat 1, Chat 3 ou Chat 5) e por quê;
+(4) o texto pronto para eu colar nesse chat;
+(5) se algum arquivo do Projeto precisa ser atualizado.
+Se faltar informação, faça perguntas antes de classificar.
+
+[DESCREVA AQUI O BUG OU O PEDIDO: o que aconteceu, os passos para reproduzir e o que era esperado]</pre>
+    </div>
+    <div class="deliver">📦 <b>Entregável:</b> Triagem com o caminho de volta no pipeline. O Chat 6 não corrige nada: ele diz por onde a mudança deve passar.</div>
   </div>
 
   <div class="loop-note reveal">
-    🛠️ <b>E a Fase 6 (Manutenção &amp; Evolução)?</b> Ela não precisa de um chat novo: reutiliza o pipeline.
+    ↺ <b>Depois da triagem, siga o caminho indicado</b> (volte ao chat do papel indicado ou abra um novo do mesmo papel dentro do Projeto):
     <ul>
-      <li><b>Bug encontrado em produção:</b> leve a descrição e os passos para reproduzir ao Chat 3 para corrigir, depois passe pelo Chat 4 (testes) e, se a correção mexer em login, dados ou pagamento, pelo Chat 5 (segurança).</li>
-      <li><b>Funcionalidade nova:</b> comece pelo Chat 1, atualizando o PRD, e siga o pipeline completo.</li>
+      <li><b>Bug:</b> Chat 3 corrige → Chat 4 testa → Chat 5 revisa, se a correção mexer em login, dados ou pagamento.</li>
+      <li><b>Funcionalidade nova:</b> Chat 1 atualiza o PRD (troque o arquivo antigo pelo novo no Projeto) → siga o pipeline completo.</li>
+      <li><b>Falha de segurança:</b> Chat 5 analisa e propõe a correção → Chat 4 testa de novo.</li>
     </ul>
   </div>
 
@@ -525,13 +617,15 @@
     <h3>🧠 Boas Práticas de Engenharia de Contexto</h3>
     <ul>
       <li>Salve cada entregável em arquivos .md ou .txt com nomes claros (ex.: <code>PRD_loja_virtual.md</code>).</li>
-      <li>Use os Projetos do claude.ai para manter os arquivos organizados por fase.</li>
+      <li>Crie o Projeto antes do primeiro chat (Passo 0) e abra todos os chats dentro dele.</li>
+      <li>Suba ao Projeto só documentos estáveis e revisados; ao atualizar um arquivo, apague a versão antiga.</li>
+      <li>Lembre: um chat não enxerga outro. O que precisa passar adiante tem que estar nos arquivos do Projeto ou ser colado no chat.</li>
       <li>Nunca misture fases no mesmo chat.</li>
       <li>Sempre revise o entregável de uma fase antes de passá-lo para a próxima.</li>
     </ul>
   </div>
 
-  <div class="gold reveal"><b>Dica de Ouro 🏆</b><br>A IA acelera, mas a responsabilidade é sua: leia e entenda cada entregável antes de colar no próximo chat. Se você não entende o código, ainda não está pronto para seguir.</div>
+  <div class="gold reveal"><b>Dica de Ouro 🏆</b><br>A IA acelera, mas a responsabilidade é sua: leia e entenda cada entregável antes de passá-lo para o próximo chat. Se você não entende o código, ainda não está pronto para seguir.</div>
 </section>
 
 <!-- GLOSSÁRIO -->
